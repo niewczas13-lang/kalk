@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#163e37">
+  <meta name="description" content="Sprawdź raty równe, malejące i nadpłaty do stałej miesięcznej kwoty. Porównaj czas spłaty, odsetki oraz pełny harmonogram kredytu.">
+  <title>Kalkulator nadpłat kredytu</title>
+  <style>:root{--ink:#172f2e;--muted:#657572;--line:#dfe7e2;--green:#16775f;--dark:#163e37;--mint:#d8efb4;--surface:#fff;--back:#f3f6f3;--error:#91450d;font-family:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:var(--back);font-size:16px;font-synthesis:none}*{box-sizing:border-box}body{margin:0}button,input,select{font:inherit}button,a,input,select,summary{-webkit-tap-highlight-color:transparent}button{cursor:pointer}a{color:var(--green)}button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,.table-scroll:focus-visible{outline:3px solid #82ac4c;outline-offset:3px}button:disabled{opacity:.45;cursor:not-allowed}svg{display:block}h1,h2,h3,p{margin:0}h2{font-size:1.12rem;letter-spacing:-.025em;line-height:1.3}h3{font-size:1rem}button{border:0}input{min-width:0}input:not([type=radio]):not([type=checkbox]),select{width:100%;color:var(--ink);background:#fff;border:1px solid #cdd8d1;border-radius:9px;padding:12px 13px;min-height:46px;transition:border-color .15s}input:hover,select:hover{border-color:#8eaa9d}input:disabled{background:#f1f3f1!important;color:#84918b!important}.input-wrap{position:relative}.input-wrap input{padding-right:42px!important;font-variant-numeric:tabular-nums}.input-wrap>span{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:.875rem}.topbar{max-width:1344px;margin:auto;padding:25px 40px;display:flex;align-items:center;justify-content:space-between;gap:18px;border-bottom:1px solid var(--line)}.brand{color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:12px;font-size:1.06rem;font-weight:750;letter-spacing:-.025em}.brand-icon{width:40px;height:40px;background:var(--dark);border-radius:10px;color:var(--mint);padding:9px}.brand-icon svg{width:22px;height:22px}.brand-sub{display:block;color:var(--muted);font-size:.75rem;letter-spacing:.02em;font-weight:450;margin-top:3px}.button{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:white;border:1px solid #cad9ce;border-radius:9px;padding:11px 15px;color:var(--ink);font-size:.875rem;font-weight:600;text-decoration:none}.button:hover{background:#eaf1e9;border-color:#97b49e}.button svg{width:18px;height:18px;stroke:currentColor;stroke-width:1.5;fill:none;stroke-linecap:round;stroke-linejoin:round}.button.small{padding:9px 12px;font-size:.875rem;min-height:37px}.button.quiet{background:transparent}.text-button{padding:5px 0;background:none;color:var(--green);font-size:.875rem;font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}.page{max-width:1344px;margin:auto;padding:0 40px}.intro{display:grid;grid-template-columns:1.1fr 1fr;gap:72px;align-items:center;padding:46px 0 39px}.eyebrow{font-size:.75rem;font-weight:700;letter-spacing:.13em;color:#547269;margin-bottom:15px}.eyebrow.light{color:#b9d3c7;margin:0}h1{font-size:clamp(2rem,4vw,3.15rem);font-weight:650;letter-spacing:-.055em;line-height:1.08}h1 span{color:var(--green)}.intro-copy{font-size:1rem;line-height:1.65;color:var(--muted);max-width:435px;margin-top:18px}.case-note{border-left:2px solid #b7cdae;padding:4px 0 4px 25px;max-width:430px;margin-left:auto}.case-label{display:block;font-size:.75rem;letter-spacing:.12em;font-weight:650;color:var(--muted);margin-bottom:10px}.case-note strong{font-size:1.65rem;letter-spacing:-.04em;font-weight:620}.case-note strong span{color:#b0bfb4;margin:0 8px;font-weight:350}.case-note p{font-size:.875rem;color:#546963;line-height:1.65;margin-top:10px}.case-caption{display:block;font-size:.75rem;line-height:1.5;color:#78847e;margin-top:10px}.workspace{padding-top:24px;display:grid;grid-template-columns:334px minmax(0,1fr);gap:24px;align-items:start;scroll-margin-top:16px}.card{background:var(--surface);border:1px solid var(--line);border-radius:15px;padding:25px}.controls{padding:25px 22px;position:sticky;top:18px}.section-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:21px}.field{margin:16px 0}.field label,.type-field legend{display:block;font-size:.875rem;font-weight:600;line-height:1.4;margin-bottom:8px}.two-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}.two-fields .field{margin-bottom:7px}.field-help{font-size:.75rem;line-height:1.55;color:var(--muted);margin-top:8px}.divider{height:1px;background:var(--line);margin:24px 0}.budget-field{margin-bottom:12px}.emphasized input{font-size:1.8rem;font-weight:600;letter-spacing:-.035em;background:#f3f8ee!important;border-color:#b8d09e!important;padding:14px 42px 14px 14px!important}.emphasized>span{font-size:1rem}.presets{display:flex;gap:6px;flex-wrap:wrap;margin:11px 0 22px}.presets button{border:1px solid #d9e4d7;background:#fff;color:#476653;border-radius:6px;padding:7px 8px;font-size:.75rem;white-space:nowrap}.presets button:hover,.presets button.active{background:#e7f1da;border-color:#b4cc9b}.type-field{border:0;padding:0;margin:0 0 20px}.segmented{display:grid;grid-template-columns:1fr 1fr;background:#edf2ed;border-radius:9px;padding:4px;gap:4px}.segmented label{position:relative;cursor:pointer;flex:1}.segmented input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}.segmented span{display:block;text-align:center;border-radius:6px;padding:9px 6px;color:#708075;font-size:.875rem;font-weight:600}.segmented input:checked+span{color:#234f3c;background:#fff;box-shadow:0 1px 4px #1b422317}.segmented input:focus-visible+span{outline:3px solid #82ac4c}.select-wrap{position:relative}.select-wrap:after{content:"";position:absolute;right:16px;top:18px;width:7px;height:7px;border-right:1.6px solid #64776b;border-bottom:1.6px solid #64776b;transform:rotate(45deg);pointer-events:none}.select-wrap select{appearance:none;padding-right:35px;font-size:.875rem}.advanced{border-top:1px solid var(--line);padding:16px 0 0;margin-top:16px}.advanced summary{font-size:.875rem;font-weight:550;cursor:pointer;line-height:1.55;padding-right:8px}.details-content{padding-top:10px}.check-label{display:flex;align-items:center;gap:9px;font-size:.875rem;cursor:pointer;margin-top:5px}.check-label input{width:16px;height:16px;accent-color:var(--green)}.inferred{font-size:.875rem;line-height:1.5;margin:8px 0 12px}.inferred strong{color:var(--green)}.local-note{display:flex;align-items:center;gap:8px;color:#7b897f;font-size:.75rem;margin-top:25px}.local-note svg{width:14px;height:14px;stroke:currentColor;stroke-width:1.2;fill:none;flex-shrink:0}.form-error{background:#fff1e6;border-radius:8px;padding:12px;color:var(--error);font-size:.875rem;line-height:1.5;margin-top:15px}.results{min-width:0;display:flex;flex-direction:column;gap:19px}.summary-panel{background:var(--dark);color:#fff;border-radius:15px;padding:27px 29px;position:relative;overflow:hidden}.summary-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:29px}.pill{display:inline-block;padding:7px 10px;border:1px solid #416359;border-radius:99px;font-size:.75rem;color:#d1e7da;white-space:nowrap}.summary-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:25px}.summary-grid>div+div{border-left:1px solid #3a5b51;padding-left:26px}.metric-label{color:#ccddd5;font-size:.875rem;margin-bottom:10px}.term-metric,.saving-metric{display:block;font-size:clamp(1.65rem,3vw,2.5rem);font-weight:570;letter-spacing:-.05em;line-height:1.15;white-space:nowrap}.saving-metric{color:var(--mint)}.term-metric small{font-size:.95rem;font-weight:400;letter-spacing:0;color:#e5eee8;margin-left:3px}.metric-sub{font-size:.75rem;line-height:1.55;color:#b6cfc1;margin-top:11px}.summary-bottom{display:flex;justify-content:space-between;gap:14px;border-top:1px solid #385a4f;padding-top:20px;margin-top:27px;font-size:.75rem;color:#c1d4c8;line-height:1.6}.summary-bottom b{color:#fff;font-weight:550;display:block;font-size:.94rem}.scenario-note{font-size:.75rem;line-height:1.6;color:var(--muted);margin:-7px 2px 0}.muted{font-size:.8125rem;color:var(--muted);line-height:1.6;font-weight:400}.comparison{padding:23px}.comparison .section-heading{margin-bottom:20px}.comparison-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0}.compare-card{padding:0 17px;border-left:1px solid var(--line)}.compare-card:first-child{border-left:0;padding-left:0}.compare-card:last-child{padding-right:0}.compare-title{display:flex;align-items:center;gap:7px;font-size:.875rem;font-weight:600;line-height:1.4}.compare-title .swatch{width:8px;height:8px;border-radius:50%;margin:0;flex-shrink:0}.compare-desc{font-size:.75rem;color:var(--muted);margin:4px 0 18px;line-height:1.4}.compare-value{font-size:1.5rem;letter-spacing:-.045em;font-weight:600;white-space:nowrap}.compare-label{font-size:.75rem;color:var(--muted);margin:3px 0 18px}.compare-row{display:flex;justify-content:space-between;gap:8px;font-size:.75rem;line-height:1.6;margin-top:8px;color:var(--muted);flex-wrap:wrap}.compare-row b{font-weight:550;color:var(--ink);white-space:nowrap}.compare-card.highlight .compare-value{color:var(--green)}.warning{background:#fff3e6;border:1px solid #eacaa4;border-radius:11px;padding:18px 20px;font-size:.875rem;color:#784619;line-height:1.6}.warning strong{display:block;font-size:1rem;margin-bottom:3px}.chart-card{padding-bottom:18px}.chart-card .section-heading{margin-bottom:15px}.chart-subtitle{margin-top:5px}.chart-unit{font-size:.75rem;color:var(--muted)}.legend{display:flex;gap:23px;flex-wrap:wrap;margin-bottom:7px;font-size:.75rem;color:#5e7066}.legend span{display:flex;align-items:center;gap:8px}.swatch{width:17px;height:3px;display:inline-block;border-radius:2px}.swatch.equal{background:#9aaba2}.swatch.declining{background:#87ac36}.swatch.plan{background:#16775f}.chart-wrap{width:100%;min-height:220px}.chart-wrap svg{width:100%;height:auto;overflow:visible}.chart-bottom{font-size:.75rem;color:var(--muted);border-top:1px solid #e8eee9;padding-top:12px;line-height:1.6}.chart-bottom strong{color:var(--green);font-weight:600}.insight{display:flex;align-items:flex-start;gap:14px;padding:3px 3px 2px}.insight-icon{font-family:Georgia,serif;font-size:1.7rem;font-weight:500;background:#e3eddb;color:#50754b;border-radius:9px;width:35px;height:35px;text-align:center;line-height:33px;flex-shrink:0}.insight p{font-size:.875rem;line-height:1.65;color:#607367}.insight strong{display:block;color:#325e49;margin-bottom:3px;font-weight:600}.schedule{padding:23px 0 12px;overflow:hidden}.schedule .section-heading{padding:0 23px;margin-bottom:18px}.schedule .section-heading p{margin-top:5px}.schedule-toolbar{display:flex;align-items:center;gap:13px;padding:0 23px 18px}.schedule-toolbar label{font-size:.75rem;color:var(--muted);white-space:nowrap}.schedule-toolbar .select-wrap{max-width:310px;flex:1}.schedule-toolbar select{min-height:38px;padding:9px 34px 9px 11px;font-size:.8125rem}.schedule-toolbar .select-wrap:after{top:14px}.table-scroll{width:100%;overflow-x:auto}table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:.8125rem;font-variant-numeric:tabular-nums}th{color:#758278;font-size:.75rem;font-weight:500;text-align:right;padding:14px 12px;background:#f5f8f4;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}td{text-align:right;padding:13px 12px;border-bottom:1px solid #edf1ed;color:#435b4a}td:first-child,th:first-child{text-align:left;padding-left:23px}td:last-child,th:last-child{padding-right:23px}tbody tr:hover{background:#f7faf4}td.extra{color:var(--green);font-weight:550}td.total{font-weight:650;color:var(--ink)}.table-footer{display:flex;justify-content:space-between;align-items:center;padding:15px 23px 4px;gap:10px}.rounding-note{color:var(--muted);font-size:.75rem;line-height:1.6;margin:12px 23px 4px}.explanations h2{margin-bottom:20px}.explanations details{border-top:1px solid var(--line);padding:16px 0}.explanations summary{font-size:.875rem;font-weight:600;cursor:pointer;line-height:1.5}.explanations details p{font-size:.875rem;color:var(--muted);line-height:1.7;margin-top:12px}.sources{padding-top:18px;border-top:1px solid var(--line);display:flex;gap:8px 20px;flex-wrap:wrap;font-size:.75rem;line-height:1.7}.sources>span{width:100%;color:var(--muted)}.footer{display:flex;justify-content:space-between;gap:20px;color:#7a897e;font-size:.75rem;padding:34px 0 30px;line-height:1.6}.toast{position:fixed;bottom:25px;left:50%;transform:translateX(-50%);background:#173e33;color:white;padding:13px 20px;border-radius:10px;box-shadow:0 5px 20px #0002;font-size:.875rem;max-width:90vw;z-index:30}.sr-only{position:absolute!important;width:1px;height:1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.skip-link{position:fixed;top:-60px;left:10px;padding:10px;background:#fff;z-index:50}.skip-link:focus{top:8px}[hidden]{display:none!important}.results.is-stale>section,.results.is-stale>.insight,.results.is-stale>.scenario-note{opacity:.35;pointer-events:none}
+@media(min-width:1500px){.controls{top:24px}}
+@media(max-width:1100px){.page{padding:0 26px}.topbar{padding:22px 26px}.workspace{grid-template-columns:300px minmax(0,1fr);gap:20px}.controls{padding:22px 18px}.intro{gap:35px}.summary-panel{padding:23px}.summary-grid{gap:18px}.summary-grid>div+div{padding-left:18px}.term-metric,.saving-metric{font-size:1.85rem}.summary-top{align-items:flex-start}.summary-top .eyebrow{max-width:165px;line-height:1.5}.comparison .section-heading{align-items:flex-start;gap:8px}.comparison .section-heading .muted{max-width:120px;text-align:right}.compare-card{padding:0 11px}.compare-value{font-size:1.25rem}.comparison{padding:21px}.card.chart-card{padding:21px}.summary-bottom{gap:10px}.compare-row{display:block}.compare-row b{display:block}.chart-wrap{min-height:190px}}
+@media(max-width:850px){.workspace{grid-template-columns:280px minmax(0,1fr);gap:16px}.page{padding:0 20px}.topbar{padding:20px}.intro{padding:32px 0;gap:28px}.case-note{padding-left:18px}.case-note strong{font-size:1.35rem}.intro-copy{font-size:.94rem}.summary-grid{grid-template-columns:1fr;gap:20px}.summary-grid>div+div{border-left:0;border-top:1px solid #3a5b51;padding:18px 0 0}.summary-top{margin-bottom:23px}.term-metric,.saving-metric{font-size:2.05rem}.summary-bottom{display:block;margin-top:22px;padding-top:15px}.summary-bottom>span{display:block;margin:5px 0}.summary-bottom b{display:inline;margin-left:7px}.comparison-grid{grid-template-columns:1fr;gap:17px}.compare-card,.compare-card:first-child,.compare-card:last-child{padding:0 0 17px;border-left:0;border-bottom:1px solid var(--line)}.compare-card:last-child{border-bottom:0;padding-bottom:0}.compare-desc{margin:3px 0 9px}.compare-value{font-size:1.45rem}.compare-label{margin-bottom:7px}.compare-row{display:flex;justify-content:space-between;margin-top:3px}.compare-row b{display:inline}.summary-top .pill{font-size:.69rem}.comparison .section-heading .muted{display:none}.card{border-radius:12px}.schedule .section-heading{flex-wrap:wrap}.schedule-toolbar{flex-wrap:wrap;gap:7px}.schedule-toolbar .select-wrap{flex-basis:100%;max-width:100%}.table-footer{align-items:flex-start;flex-direction:column}.legend{gap:14px}.chart-wrap{min-height:140px}.footer{flex-direction:column;gap:5px}.metric-sub{margin-top:7px}.intro h1{font-size:2.6rem}}
+@media(max-width:680px){.topbar{padding:17px 18px}.brand{font-size:.95rem;gap:9px}.brand-icon{width:35px;height:35px;padding:7px}.brand-sub{font-size:.69rem}.topbar>.button{font-size:.75rem;padding:9px 10px;gap:5px}.topbar>.button svg{width:15px;height:15px}.page{padding:0 16px}.intro{grid-template-columns:1fr;gap:24px;padding:30px 2px 27px}.intro h1{font-size:2.55rem}.eyebrow{font-size:.69rem;margin-bottom:13px}.intro-copy{font-size:.94rem;max-width:100%;margin-top:14px}.case-note{margin:0;padding:0 0 0 16px;max-width:100%}.case-label{font-size:.69rem;margin-bottom:7px}.case-note strong{font-size:1.3rem}.case-note p{margin-top:7px;font-size:.8125rem}.case-caption{font-size:.69rem;margin-top:6px}.workspace{grid-template-columns:1fr;gap:20px}.controls{position:static;padding:24px}.controls>.section-heading{margin-bottom:22px}.two-fields{gap:16px}.presets{gap:8px}.presets button{font-size:.8125rem;padding:8px 10px}.type-field{margin-bottom:20px}.local-note{margin-top:19px}.summary-panel{padding:24px}.summary-top .eyebrow{max-width:160px;font-size:.69rem}.summary-top .pill{font-size:.75rem}.summary-grid{grid-template-columns:1fr 1fr;gap:17px}.summary-grid>div+div{border-top:0;border-left:1px solid #3a5b51;padding:0 0 0 17px}.term-metric,.saving-metric{font-size:1.7rem}.term-metric small{font-size:.8rem}.metric-label{font-size:.8125rem}.metric-sub{font-size:.69rem}.summary-bottom{display:flex;font-size:.69rem;gap:16px}.summary-bottom>span{margin:0}.summary-bottom b{display:block;margin:4px 0 0;font-size:.875rem}.comparison-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:0}.comparison .section-heading .muted{display:none}.compare-card,.compare-card:first-child,.compare-card:last-child{border-bottom:0;border-left:1px solid var(--line);padding:0 10px}.compare-card:first-child{border-left:0;padding-left:0}.compare-card:last-child{padding-right:0}.compare-title{font-size:.75rem;gap:5px}.compare-title .swatch{width:6px;height:6px;flex-shrink:0}.compare-desc{font-size:.69rem;min-height:30px;margin-bottom:10px}.compare-value{font-size:1.16rem}.compare-label{font-size:.69rem}.compare-row{display:block;font-size:.69rem;margin-top:11px}.compare-row b{display:block}.comparison{padding:22px 18px}.chart-wrap{min-height:190px}.insight{padding:4px}.insight p{font-size:.8125rem}.table-footer{flex-direction:row;align-items:center}.table-footer .text-button{font-size:.75rem}.table-footer .muted{font-size:.75rem}.sources{font-size:.75rem}.footer{padding:25px 2px}.schedule-toolbar{flex-wrap:nowrap}.schedule-toolbar .select-wrap{flex-basis:auto}.schedule-toolbar label{white-space:normal;max-width:70px}.schedule .section-heading{flex-wrap:nowrap;gap:10px}.schedule .section-heading .button{white-space:nowrap;font-size:.75rem}.scenario-note{font-size:.75rem}.explanations{padding:23px}.explanations summary{font-size:.875rem}.field-help{font-size:.8125rem}.case-caption,.brand-sub{font-size:.75rem}}
+@media(max-width:380px){.summary-grid{grid-template-columns:1fr;gap:19px}.summary-grid>div+div{border-left:0;border-top:1px solid #3a5b51;padding:18px 0 0}.summary-grid .term-metric,.summary-grid .saving-metric{font-size:2rem}.compare-value{font-size:1rem}.summary-panel{padding:22px}.topbar>.button svg{display:none}.comparison{padding:20px 14px}.compare-card,.compare-card:last-child{padding-left:8px}.controls{padding:22px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+@media print{.topbar,.controls,.intro,.insight,.explanations,.footer,.schedule-toolbar,.table-footer button,#downloadCsv,.toast{display:none!important}.page{padding:0;max-width:none}.workspace{display:block;padding-top:0}.results{display:block}.results>.card,.summary-panel{break-inside:avoid;margin-bottom:15px}.summary-panel{background:#fff;color:#173e33;border:1px solid #aaa}.summary-panel *{color:#173e33!important}.summary-grid{grid-template-columns:1fr 1fr}.comparison-grid{grid-template-columns:repeat(3,1fr)}.compare-card{border-bottom:0;border-left:1px solid #ddd;padding:0 15px}.chart-wrap{max-height:250px}.chart-wrap svg{max-height:250px}.table-scroll{overflow:visible}.schedule{break-inside:auto!important}table{font-size:10px}th,td{padding:7px 5px}.summary-bottom{display:flex}}
+
+.invalid-plan .term-metric{font-size:1.4rem;white-space:normal;line-height:1.3}
+</style>
+</head>
+<body>
+  <a class="skip-link" href="#calculator">Przejdź do kalkulatora</a>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 19V6m0 13h16M8 7l4 4 4-3 4 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Plan spłaty<span class="brand-sub">Kalkulator kredytu</span></span></a>
+    <button class="button quiet" id="downloadApp" type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v9m-3-3 3 3 3-3M4 13v4h12v-4"/></svg>Pobierz kalkulator</button>
+  </header>
+  <main class="page">
+    <h1 class="sr-only">Kalkulator nadpłat kredytu</h1>
+    <div class="workspace" id="calculator">
+      <aside class="controls card">
+        <div class="section-heading"><h2>Twój kredyt</h2><button type="button" class="text-button" id="reset">Resetuj</button></div>
+        <form id="loanForm" novalidate>
+          <div class="field"><label for="principal">Kwota kredytu / pozostały kapitał</label><div class="input-wrap"><input id="principal" name="principal" inputmode="decimal" value="390000" autocomplete="off"><span>zł</span></div></div>
+          <div class="two-fields">
+            <div class="field"><label for="years">Okres spłaty</label><div class="input-wrap"><input id="years" name="years" inputmode="decimal" value="30" autocomplete="off"><span>lat</span></div></div>
+            <div class="field"><label for="rate">Stopa nominalna</label><div class="input-wrap"><input id="rate" name="rate" inputmode="decimal" value="6,30" autocomplete="off" aria-describedby="rateHelp"><span>%</span></div></div>
+          </div>
+          <p class="field-help" id="rateHelp">Wpisz oprocentowanie roczne z umowy. RRSO nie służy do tego obliczenia.</p>
+          <div class="divider"></div>
+          <div class="field budget-field"><label for="budget">Ile chcesz wpłacać co miesiąc?</label><div class="input-wrap emphasized"><input id="budget" name="budget" inputmode="decimal" value="3130,83" autocomplete="off" aria-describedby="budgetHelp"><span>zł</span></div><p class="field-help" id="budgetHelp">Łącznie rata + nadpłata. Koszty ubezpieczeń i inne opłaty są poza tym budżetem.</p></div>
+          <div class="presets" aria-label="Szybki wybór miesięcznej wpłaty"><button type="button" data-preset="first">Pierwsza malejąca</button><button type="button" data-preset="3500">3 500 zł</button><button type="button" data-preset="4000">4 000 zł</button></div>
+          <fieldset class="type-field"><legend>Rodzaj rat w planie nadpłat</legend><div class="segmented"><label><input type="radio" name="type" value="declining" checked><span>Malejące</span></label><label><input type="radio" name="type" value="equal"><span>Równe</span></label></div></fieldset>
+          <div class="field"><label for="effect">Po nadpłacie</label><div class="select-wrap"><select id="effect" name="effect"><option value="reduce">Obniżaj wymaganą ratę</option><option value="shorten">Skracaj okres spłaty</option></select></div><p class="field-help" id="effectHelp">Wymagana rata spada. Nadal dopłacasz do wybranego budżetu.</p></div>
+          <details class="advanced"><summary>Możliwa zmiana oprocentowania</summary><div class="details-content"><label class="check-label"><input type="checkbox" id="enableChange" name="enableChange">Uwzględnij nową stopę</label><div class="two-fields"><div class="field"><label for="afterMonths">Po ilu miesiącach?</label><input id="afterMonths" name="afterMonths" inputmode="numeric" value="60" disabled></div><div class="field"><label for="nextRate">Nowa stopa, %</label><input id="nextRate" name="nextRate" inputmode="decimal" value="6,30" disabled></div></div><p class="field-help">To Twój scenariusz, nie prognoza. Nowa stopa obowiązuje od kolejnego miesiąca.</p></div></details>
+          <details class="advanced"><summary>Sprawdź ratę podaną przez bank</summary><div class="details-content"><div class="two-fields"><div class="field"><label for="bankPayment">Rata równa, zł</label><input id="bankPayment" name="bankPayment" inputmode="decimal" value="2413,99"></div><div class="field"><label for="rrso">RRSO, %</label><input id="rrso" name="rrso" inputmode="decimal" value="6,94"></div></div><p class="inferred" id="inferredResult"></p><button id="useInferred" type="button" class="button small">Użyj wyliczonej stopy</button><p class="field-help">Założenie: pełna rata kapitałowo-odsetkowa, bez ubezpieczeń, karencji i transz. RRSO jest tu informacją — jego zmiana nie zmienia harmonogramu.</p></div></details>
+          <p id="validation" class="form-error" role="alert" hidden></p>
+        </form>
+        <div class="local-note"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 9V6a5 5 0 0 1 10 0v3M3 9h14v9H3z"/></svg>Obliczenia w Twojej przeglądarce.</div>
+      </aside>
+      <div class="results" id="results">
+        <section class="summary-panel" aria-labelledby="summaryTitle">
+          <div class="summary-top"><p class="eyebrow light" id="summaryTitle">TWÓJ PLAN Z NADPŁATAMI</p><span class="pill" id="budgetPill">3 130,83 zł / mies.</span></div>
+          <div class="summary-grid" aria-live="polite" aria-atomic="true"><div><p class="metric-label">Spłacisz kredyt w</p><strong class="term-metric" id="termMetric">—</strong><p class="metric-sub" id="termSaving">—</p></div><div><p class="metric-label">Mniej odsetek</p><strong class="saving-metric" id="savingMetric">—</strong><p class="metric-sub" id="savingBasis">względem rat malejących bez nadpłat</p></div></div>
+          <div class="summary-bottom"><span>Odsetki w Twoim planie <b id="planInterest">—</b></span><span>Kapitał + odsetki <b id="planTotal">—</b></span></div>
+        </section>
+        <div id="budgetWarning" class="warning" role="alert" hidden></div>
+        <p class="scenario-note" id="scenarioNote">Symulacja przy niezmiennym oprocentowaniu 6,30%. Wynik nie obejmuje opłat i ubezpieczeń.</p>
+        <section class="card comparison" aria-labelledby="comparisonTitle"><div class="section-heading"><h2 id="comparisonTitle">Trzy sposoby spłaty</h2><span class="muted">Te same parametry kredytu</span></div><div class="comparison-grid" id="comparisonCards"></div></section>
+        <section class="card chart-card" aria-labelledby="chartTitle"><div class="section-heading"><div><h2 id="chartTitle">Jak znika Twój dług</h2><p class="muted chart-subtitle">Pozostały kapitał w czasie</p></div><span class="chart-unit">tys. zł</span></div><div class="legend"><span><i class="swatch equal"></i>Równe</span><span><i class="swatch declining"></i>Malejące</span><span><i class="swatch plan"></i>Twój plan</span></div><div id="balanceChart" class="chart-wrap"></div><div class="chart-bottom" id="chartCaption"></div></section>
+        <div class="insight"><span class="insight-icon" aria-hidden="true">=</span><p><strong>Ta sama wpłata daje ten sam spadek zadłużenia.</strong> Przy jednakowej stopie, kwocie i terminie wpłat efekt nadpłat jest taki sam dla rat równych i malejących. Różni się wymagana rata i kwota dobrowolnej nadpłaty.</p></div>
+        <section class="card schedule" aria-labelledby="scheduleTitle"><div class="section-heading"><div><h2 id="scheduleTitle">Miesiąc po miesiącu</h2><p class="muted" id="scheduleDescription">Harmonogram Twojego planu</p></div><button type="button" class="button small" id="downloadCsv">Pobierz CSV</button></div><div class="schedule-toolbar"><label for="scheduleView">Pokaż harmonogram</label><div class="select-wrap"><select id="scheduleView"><option value="plan">Twojego planu z nadpłatami</option><option value="equal">Rat równych bez nadpłat</option><option value="declining">Rat malejących bez nadpłat</option></select></div></div><div class="table-scroll" tabindex="0" role="region" aria-label="Przewijany harmonogram spłat"><table><caption class="sr-only">Miesięczne raty, nadpłaty, odsetki i saldo kredytu w złotych</caption><thead><tr><th scope="col">Miesiąc</th><th scope="col">Rata wymagana</th><th scope="col">Nadpłata</th><th scope="col">Wpłata razem</th><th scope="col">Odsetki</th><th scope="col">Kapitał razem</th><th scope="col">Pozostało</th></tr></thead><tbody id="scheduleRows"></tbody></table></div><div class="table-footer"><span id="rowCount" class="muted"></span><button type="button" class="text-button" id="showAll">Pokaż cały harmonogram</button></div><p class="rounding-note" id="roundingNote"></p></section>
+        <section class="card explanations" aria-labelledby="assumptionsTitle"><h2 id="assumptionsTitle">Co dokładnie liczy kalkulator?</h2><details open><summary>RRSO i podana rata — dlaczego pasują?</summary><p>Rata równa 2 413,99 zł dla 390 000 zł i 360 miesięcy odpowiada około 6,30% oprocentowania nominalnego. RRSO uwzględnia także obowiązkowe koszty oraz terminy przepływów. Różnica między tymi wskaźnikami sama nie potwierdza rabatu. Ostateczne warunki sprawdzisz w umowie.</p></details><details><summary>Jak działa stały miesięczny budżet?</summary><p>Najpierw pokrywasz wymaganą ratę, a różnicę do wybranego budżetu przeznaczasz na wcześniejszą spłatę kapitału. Nadpłata jest księgowana w dniu raty, po rozliczeniu odsetek. Ostatnia wpłata jest zwykle niższa. Jeśli budżet jest zbyt niski, kalkulator wskazuje pierwszy miesiąc niedoboru.</p><p>Przy obniżaniu rat regularna część kapitałowa lub rata równa jest przeliczana po nadpłacie na pozostały pierwotny okres. Przy skracaniu okresu model zachowuje dotychczasową regularną część kapitałową dla rat malejących albo ratę dla rat równych. Harmonogram banku może stosować inny sposób przeliczenia.</p></details><details><summary>Założenia, zaokrąglenia i zmiana stopy</summary><p>Pełna kwota jest wypłacona od razu. Każdy okres ma jeden miesiąc, a stopa miesięczna to stopa roczna podzielona przez 12. Odsetki i przepływy zaokrąglamy do groszy. Ostatnia rata wyrównuje saldo; może wymagać niewielkiego wyrównania budżetu z powodu zaokrągleń, co jest osobno oznaczone.</p><p>Domyślnie stopa jest niezmienna przez całą symulację. Możesz włączyć jedną zmianę stopy. Oprocentowanie okresowo stałe w umowie nie oznacza stałości na 30 lat. Model nie uwzględnia prowizji, ubezpieczeń, karencji, transz, wakacji kredytowych ani zwrotu opłat. Oszczędność oznacza wyłącznie różnicę w odsetkach.</p></details><details><summary>Jak zlecać nadpłaty w Millennium?</summary><p>Regulamin dla umów od 1 października 2026 r. przewiduje bezpłatną wcześniejszą spłatę bez aneksu. Trzeba zapewnić pieniądze i złożyć dyspozycję, np. częściowej nadpłaty w Millenecie lub aplikacji. Samo zostawienie większej kwoty na koncie nie jest taką dyspozycją. Bank umożliwia wybór obniżenia raty lub skrócenia okresu. Sprawdź wersję dokumentów dołączonych do swojej umowy.</p><p>Zmiana rat równych na malejące to osobna sprawa — kalkulator nie potwierdza, że można zmienić podpisaną umowę ani że taka zmiana będzie bezpłatna.</p></details><div class="sources"><span>Źródła: Bank Millennium, sprawdzone 30.11.2026</span><a href="https://www.bankmillennium.pl/delegate/managedfiles/97/latest?portalId=308" target="_blank" rel="noopener noreferrer">Regulamin, pkt 33 i 56–62</a><a href="https://www.bankmillennium.pl/delegate/managedfiles/644/latest" target="_blank" rel="noopener noreferrer">Informacje o kredycie, pkt 28 i przykład RRSO</a></div></section>
+      </div>
+    </div>
+    <footer class="footer"><span>Kalkulator orientacyjny · PLN</span><span>Niezależne narzędzie. Nie jest kalkulatorem Banku Millennium.</span></footer>
+  </main>
+  <div class="toast" id="toast" role="status" hidden></div>
+  <script>/**
+ * Mortgage simulation in PLN. Money inside simulate() is integer grosze.
+ * Interest is nominal annual percentage / 12, rounded monthly to one grosz.
+ * No fees, insurance, payment holidays or daily accrual convention are included.
+ * "reduce" recalculates the required installment after each real overpayment,
+ * preserving the original contractual maturity. "shorten" retains the equal
+ * installment or regular declining principal. On a rate change, equal/shorten
+ * estimates the remaining shortened term from the old installment, then recasts.
+ */
+
+const round = value => Math.round(value + 1e-8);
+const cents = value => round(Number(value) * 100);
+const pln = value => value / 100;
+
+/** Unrounded theoretical monthly annuity. */
+function payment(principal, annualPct, months) {
+  if (!Number.isFinite(principal) || principal < 0 ||
+      !Number.isFinite(annualPct) || annualPct < 0 ||
+      !Number.isFinite(months) || months <= 0) return NaN;
+  const r = annualPct / 1200;
+  if (r === 0) return principal / months;
+  return principal * r / (-Math.expm1(-months * Math.log1p(r)));
+}
+
+/** Nominal annual percentage implied by an annuity, or null if impossible. */
+function inferRate(principal, months, installment) {
+  if (![principal, months, installment].every(Number.isFinite) ||
+      principal <= 0 || months <= 0 || installment <= 0) return null;
+  const zero = principal / months;
+  if (installment < zero - 0.005) return null;
+  if (installment <= zero) return 0;
+  let lo = 0, hi = 100;
+  while (payment(principal, hi, months) < installment && hi < 10000) hi *= 2;
+  if (payment(principal, hi, months) < installment) return null;
+  for (let k = 0; k < 100; k++) {
+    const mid = (lo + hi) / 2;
+    if (payment(principal, mid, months) < installment) lo = mid;
+    else hi = mid;
+  }
+  return (lo + hi) / 2;
+}
+
+function estimatedMonths(balanceCents, annualPct, installmentCents, maximum) {
+  if (balanceCents <= 0) return 0;
+  const r = annualPct / 1200;
+  if (r === 0) return Math.min(maximum, Math.ceil(balanceCents / installmentCents));
+  if (installmentCents <= balanceCents * r) return maximum;
+  const raw = -Math.log1p(-balanceCents * r / installmentCents) / Math.log1p(r);
+  return Math.max(1, Math.min(maximum, Math.ceil(raw - 1e-9)));
+}
+
+/**
+ * @param {{principal:number, months:number, rate:number,
+ * type:'equal'|'declining', budget?:number|null,
+ * effect?:'reduce'|'shorten', rateChange?:{afterMonths:number,rate:number}|null}} opts
+ * @returns {{valid:boolean,problem:object|null,rows:object[],months:number,
+ * totalInterest:number,totalPaid:number,totalExtra:number,finalAdjustment:number,
+ * finalAdjustmentMonth:number|null,firstRegularPayment:number|null}}
+ */
+function simulate(opts) {
+  const { principal, months, rate, type, budget = null,
+    effect = 'reduce', rateChange = null } = opts;
+  const rows = [];
+  let sumInterest = 0, sumPaid = 0, sumExtra = 0;
+  let finalAdjustmentCents = 0, finalAdjustmentMonth = null;
+  const result = (valid, problem = null) => ({
+    valid, problem, rows, months: rows.length,
+    totalInterest: pln(sumInterest), totalPaid: pln(sumPaid),
+    totalExtra: pln(sumExtra), finalAdjustment: pln(finalAdjustmentCents),
+    finalAdjustmentMonth,
+    firstRegularPayment: rows[0]?.regularPayment ?? problem?.requiredPayment ?? null,
+  });
+  const bad = message => result(false, { code: 'INPUT', message });
+  if (!Number.isFinite(principal) || principal <= 0 || principal > 1e9)
+    return bad('Kwota kredytu musi być dodatnia i nie większa niż 1 mld zł.');
+  if (!Number.isInteger(months) || months < 1 || months > 1200)
+    return bad('Okres musi wynosić od 1 do 1200 pełnych miesięcy.');
+  if (!Number.isFinite(rate) || rate < 0 || rate > 100)
+    return bad('Oprocentowanie nominalne musi mieścić się w przedziale 0–100%.');
+  if (!['equal', 'declining'].includes(type)) return bad('Nieznany rodzaj rat.');
+  if (!['reduce', 'shorten'].includes(effect)) return bad('Nieznany sposób przeliczania nadpłat.');
+  if (budget !== null && (!Number.isFinite(budget) || budget <= 0))
+    return bad('Łączna miesięczna wpłata musi być dodatnia.');
+  if (rateChange && (!Number.isInteger(rateChange.afterMonths) ||
+      rateChange.afterMonths < 1 || rateChange.afterMonths >= months ||
+      !Number.isFinite(rateChange.rate) || rateChange.rate < 0 || rateChange.rate > 100))
+    return bad('Zmiana stopy wymaga miesiąca wcześniejszego niż koniec kredytu i stopy 0–100%.');
+
+  let balance = cents(principal);
+  if (balance < 1) return bad('Kwota kredytu musi wynosić co najmniej 0,01 zł.');
+  const target = budget === null ? null : cents(budget);
+  if (target !== null && target < 1) return bad('Łączna wpłata musi wynosić co najmniej 0,01 zł.');
+  let currentRate = rate;
+  let regularAnnuity = cents(payment(pln(balance), currentRate, months));
+  let regularCapital = round(balance / months);
+
+  for (let month = 1; month <= months && balance > 0; month++) {
+    const remaining = months - month + 1;
+    if (rateChange && month === rateChange.afterMonths + 1) {
+      const recastMonths = type === 'equal' && effect === 'shorten'
+        ? estimatedMonths(balance, currentRate, regularAnnuity, remaining)
+        : remaining;
+      currentRate = rateChange.rate;
+      if (type === 'equal') regularAnnuity = cents(payment(pln(balance), currentRate, recastMonths));
+      else if (effect === 'reduce') regularCapital = round(balance / remaining);
+    }
+    const opening = balance;
+    const interest = round(opening * currentRate / 1200);
+    const fullPayoff = opening + interest;
+    let required = type === 'equal' ? regularAnnuity : regularCapital + interest;
+    required = Math.min(fullPayoff, required);
+    // The contractual last installment clears any accumulated grosz rounding.
+    if (month === months) required = fullPayoff;
+    let actual = target === null ? required : Math.min(target, fullPayoff);
+    if (actual < required) {
+      const deficit = required - actual;
+      if (month === months && deficit <= 500) {
+        // All earlier contractual payments were covered. Only a final residual
+        // of at most PLN 5 is accepted and explicitly disclosed to the caller.
+        actual = required;
+        finalAdjustmentCents = deficit;
+        finalAdjustmentMonth = month;
+      } else {
+        return result(false, {
+          code: 'BUDGET_TOO_LOW', month,
+          requiredPayment: pln(required), budget: pln(target), shortfall: pln(deficit),
+          message: `W miesiącu ${month} wymagana rata przekracza ustaloną wpłatę.`,
+        });
+      }
+    }
+    if (actual <= interest && actual < fullPayoff) {
+      return result(false, {
+        code: 'NO_PRINCIPAL_REPAYMENT', month,
+        requiredPayment: pln(required), budget: target === null ? null : pln(target),
+        message: 'Wpłata nie wystarcza na spłatę kapitału.',
+      });
+    }
+    const regularPrincipal = Math.max(0, required - interest);
+    const extra = Math.max(0, actual - required);
+    const principalPaid = actual - interest;
+    balance = Math.max(0, opening - principalPaid);
+    sumInterest += interest;
+    sumPaid += actual;
+    sumExtra += extra;
+    rows.push({
+      month, rate: currentRate,
+      opening: pln(opening), interest: pln(interest),
+      regularPrincipal: pln(regularPrincipal), regularPayment: pln(required),
+      extra: pln(extra), payment: pln(actual), principalPaid: pln(principalPaid),
+      balance: pln(balance),
+    });
+    if (extra > 0 && balance > 0 && effect === 'reduce' && month < months) {
+      regularAnnuity = cents(payment(pln(balance), currentRate, months - month));
+      regularCapital = round(balance / (months - month));
+    }
+  }
+  if (balance > 0) return result(false, {code: 'UNPAID', message: 'Pozostało niespłacone saldo.'});
+  return result(true);
+}
+
+const $ = id => document.getElementById(id);
+const moneyFormat = new Intl.NumberFormat('pl-PL', { style:'currency', currency:'PLN', minimumFractionDigits:2, maximumFractionDigits:2 });
+const integerFormat = new Intl.NumberFormat('pl-PL', {maximumFractionDigits:0});
+const percentFormat = new Intl.NumberFormat('pl-PL', {minimumFractionDigits:2,maximumFractionDigits:2});
+const money = value => moneyFormat.format(value);
+const whole = value => `${integerFormat.format(value)} zł`;
+const pct = value => `${percentFormat.format(value)}%`;
+const decimal = value => Number(value).toFixed(2).replace('.',',');
+const parseNumber = value => {
+  const clean = String(value).replace(/[\s\u00a0\u202f]/g,'').replace(',','.');
+  return clean.length && /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(clean) ? Number(clean) : NaN;
+};
+const yearsWord = n => n === 1 ? 'rok' : n % 10 >= 2 && n % 10 <= 4 && !(n % 100 >= 12 && n % 100 <=14) ? 'lata' : 'lat';
+function duration(months, html=false) {
+  const y = Math.floor(months/12), m = months%12;
+  if (!html) return [y ? `${y} ${yearsWord(y)}` : '',m ? `${m} mies.` : ''].filter(Boolean).join(' ') || '0 mies.';
+  return [y ? `${y}<small> ${yearsWord(y)}</small>` : '',m ? `${m}<small> mies.</small>` : ''].filter(Boolean).join(' ') || '0<small> mies.</small>';
+}
+const defaults = {principal:'390000',years:'30',rate:'6,30',budget:'3130,83',type:'declining',effect:'reduce',enableChange:false,afterMonths:'60',nextRate:'6,30',bankPayment:'2413,99',rrso:'6,94'};
+let latest = null;
+let allRows = false;
+let toastTimer;
+function fields() {
+  const state = {};
+  for (const key of Object.keys(defaults)) {
+    if (key === 'type') state.type = document.querySelector('input[name="type"]:checked').value;
+    else if (key === 'enableChange') state[key] = $(key).checked;
+    else state[key] = $(key).value;
+  }
+  return state;
+}
+function applyFields(state) {
+  for (const key of Object.keys(defaults)) {
+    if (!(key in state)) continue;
+    if (key === 'type') { for (const el of document.querySelectorAll('input[name="type"]')) el.checked = el.value === state.type; }
+    else if (key === 'enableChange') $(key).checked = Boolean(state[key]);
+    else $(key).value = String(state[key]);
+  }
+}
+function readConfig() {
+  const state = fields();
+  const principal = parseNumber(state.principal), years = parseNumber(state.years), rate = parseNumber(state.rate), budget = parseNumber(state.budget);
+  if (!Number.isFinite(principal) || principal < 100 || principal > 100000000) throw Error('Wpisz kwotę kredytu od 100 zł do 100 000 000 zł.');
+  if (!Number.isFinite(years) || years < .5 || years > 50 || Math.abs(years*12-Math.round(years*12)) > .011) throw Error('Wpisz okres od 0,5 do 50 lat, odpowiadający pełnej liczbie miesięcy (np. 30 lub 20,5).');
+  if (!Number.isFinite(rate) || rate < 0 || rate > 100) throw Error('Wpisz oprocentowanie nominalne od 0 do 100%.');
+  if (!Number.isFinite(budget) || budget < .01 || budget > 200000000) throw Error('Wpisz dodatnią kwotę miesięcznej wpłaty, maksymalnie 200 000 000 zł.');
+  const months = Math.round(years*12);
+  let rateChange = null;
+  if (state.enableChange) {
+    const afterMonths = parseNumber(state.afterMonths), nextRate = parseNumber(state.nextRate);
+    if (!Number.isInteger(afterMonths) || afterMonths < 1 || afterMonths >= months) throw Error(`Moment zmiany stopy musi wynosić od 1 do ${months-1} pełnych miesięcy.`);
+    if (!Number.isFinite(nextRate) || nextRate < 0 || nextRate > 100) throw Error('Wpisz nową stopę od 0 do 100%.');
+    rateChange = {afterMonths,rate:nextRate};
+  }
+  return {principal:Math.round(principal*100)/100,months,rate,budget:Math.round(budget*100)/100,type:state.type,effect:state.effect,rateChange};
+}
+function inferPanel() {
+  const principal=parseNumber($('principal').value),months=Math.round(parseNumber($('years').value)*12),bank=parseNumber($('bankPayment').value);
+  const inferred=inferRate(principal,months,bank);
+  const valid = inferred !== null && Number.isFinite(inferred) && inferred <=100;
+  $('useInferred').disabled=!valid;
+  $('inferredResult').innerHTML=valid ? `Z tej raty wynika około <strong>${pct(inferred)} nominalnie rocznie.</strong>` : 'Ta rata nie odpowiada poprawnemu oprocentowaniu w zakresie 0–100% dla podanej kwoty i okresu. Sprawdź dane.';
+  return valid ? inferred : null;
+}
+function compareCard(title,desc,key,scenario,planned=false) {
+  const valid=scenario.valid;
+  return `<article class="compare-card ${planned?'highlight':''}"><h3 class="compare-title"><i class="swatch ${key}"></i>${title}</h3><p class="compare-desc">${desc}</p><div class="compare-value">${valid?whole(scenario.totalInterest):'—'}</div><p class="compare-label">${valid?'odsetek łącznie':'budżet zbyt niski'}</p><div class="compare-row"><span>Czas spłaty</span><b>${valid?duration(scenario.months):'Brak pełnego planu'}</b></div><div class="compare-row"><span>${planned?'Pierwsza wpłata':'Pierwsza rata'}</span><b>${valid?money(scenario.rows[0].payment):'—'}</b></div><div class="compare-row"><span>Kapitał + odsetki</span><b>${valid?whole(scenario.totalPaid):'—'}</b></div></article>`;
+}
+function renderChart(data) {
+  const {config,equal,declining,plan}=data;
+  const width=700,height=274,left=54,right=15,top=20,bottom=38;
+  const plotW=width-left-right,plotH=height-top-bottom;
+  const max=config.principal;
+  const x=month=>left+(month/config.months)*plotW,y=value=>top+(1-value/max)*plotH;
+  const paths=[{key:'equal',color:'#9aaba2',s:equal},{key:'declining',color:'#87ac36',s:declining}];
+  if(plan.valid)paths.push({key:'plan',color:'#16775f',s:plan});
+  let svg=`<svg viewBox="0 0 ${width} ${height}" role="img" aria-labelledby="svgChartTitle svgChartDescription"><title id="svgChartTitle">Pozostały kapitał kredytu w czasie</title><desc id="svgChartDescription">${plan.valid?`Przy nadpłatach spłata zajmie ${plan.months} miesięcy, zamiast ${config.months}.`:'Pokazano tylko harmonogramy bez nadpłat, ponieważ budżet planu jest niewystarczający.'} Szczegółowe wartości znajdują się w tabeli poniżej.</desc>`;
+  for(let n=0;n<=4;n++){
+    const val=max*n/4,cy=y(val);
+    svg+=`<line x1="${left}" y1="${cy}" x2="${width-right}" y2="${cy}" stroke="#e7eee8" stroke-width="1"/><text x="${left-12}" y="${cy+4}" text-anchor="end" font-size="12" fill="#7c8c81">${integerFormat.format(val/1000)}</text>`;
+  }
+  for(let n=0;n<=6;n++){
+    const month=config.months*n/6,yr=month/12;
+    svg+=`<text x="${x(month)}" y="${height-12}" text-anchor="middle" font-size="12" fill="#7c8c81">${new Intl.NumberFormat('pl-PL',{maximumFractionDigits:1}).format(yr)}${n===6?' lat':''}</text>`;
+  }
+  for(const {key,color,s} of paths){
+    const d=[`M ${x(0)} ${y(max)}`,...s.rows.map(r=>`L ${x(r.month).toFixed(2)} ${y(r.balance).toFixed(2)}`)].join(' ');
+    if(key==='plan')svg+=`<path d="${d} L ${x(s.months)} ${y(0)} L ${x(0)} ${y(0)} Z" fill="#16775f" opacity=".055"/>`;
+    svg+=`<path d="${d}" fill="none" stroke="${color}" stroke-width="${key==='plan'?3.2:2}" stroke-linejoin="round" stroke-linecap="round"/>`;
+    if(key==='plan')svg+=`<line x1="${x(s.months)}" y1="${top}" x2="${x(s.months)}" y2="${y(0)}" stroke="#16775f" stroke-width="1" stroke-dasharray="4 5" opacity=".35"/><circle cx="${x(s.months)}" cy="${y(0)}" r="4" fill="#16775f"/>`;
+  }
+  svg+='</svg>';
+  $('balanceChart').innerHTML=svg;
+  const checkMonth=Math.min(60,config.months);
+  const remaining=plan.valid?(plan.rows[checkMonth-1]?.balance??0):null;
+  $('chartCaption').innerHTML=plan.valid?`Po ${checkMonth} mies. w Twoim planie pozostaje <strong>${money(remaining)}</strong> kapitału. Bez nadpłat przy ratach ${config.type==='equal'?'równych':'malejących'}: ${money((config.type==='equal'?equal:declining).rows[checkMonth-1]?.balance??0)}.`:'Wykres pokazuje warianty bez nadpłat. Zwiększ budżet, aby zobaczyć pełną ścieżkę swojego planu.';
+}
+function currentSchedule(){return latest?latest[$('scheduleView').value]:null;}
+function renderSchedule(){
+  const schedule=currentSchedule();
+  if(!schedule)return;
+  const selected=$('scheduleView').value;
+  const rows=allRows?schedule.rows:schedule.rows.slice(0,12);
+  $('scheduleRows').innerHTML=rows.length?rows.map(r=>`<tr><td>${r.month}</td><td>${money(r.regularPayment)}</td><td class="extra">${money(r.extra)}</td><td class="total">${money(r.payment)}</td><td>${money(r.interest)}</td><td>${money(r.principalPaid)}</td><td>${money(r.balance)}</td></tr>`).join(''):'<tr><td colspan="7" style="text-align:left;white-space:normal;padding:22px">Budżet nie pokrywa pierwszej wymaganej raty. Zwiększ wpłatę lub wybierz raty równe.</td></tr>';
+  $('rowCount').textContent=`${rows.length} z ${schedule.rows.length} mies.${schedule.valid?'':' · symulacja przerwana'}`;
+  $('showAll').hidden=schedule.rows.length<=12;
+  $('showAll').textContent=allRows?'Pokaż pierwsze 12 miesięcy':'Pokaż cały harmonogram';
+  $('downloadCsv').disabled=!schedule.valid;
+  $('scheduleDescription').textContent=selected==='plan'?`Twój plan · raty ${latest.config.type==='equal'?'równe':'malejące'} · ${latest.config.effect==='reduce'?'obniżanie raty':'skracanie okresu'}`:`${selected==='equal'?'Raty równe':'Raty malejące'} · bez nadpłat`;
+  let note='Kwoty w PLN. Odsetki i wpłaty są zaokrąglane do groszy. Ostatnia rata wyrównuje saldo.';
+  if(schedule.finalAdjustment>0)note+=` W miesiącu ${schedule.finalAdjustmentMonth} potrzebne jest wyrównanie ${money(schedule.finalAdjustment)} ponad zadany budżet (ostatnia wpłata: ${money(schedule.rows.at(-1).payment)}).`;
+  if(!schedule.valid)note+=` Harmonogram urywa się przed miesiącem ${schedule.problem.month}, w którym budżet nie wystarcza. Nie jest to pełny plan spłaty.`;
+  $('roundingNote').textContent=note;
+}
+function render(){
+  $('afterMonths').disabled=!$('enableChange').checked;
+  $('nextRate').disabled=!$('enableChange').checked;
+  $('effectHelp').textContent=$('effect').value==='reduce'?'Wymagana rata spada. Nadal dopłacasz do wybranego budżetu.':'Model zachowuje regularną część kapitałową (malejące) lub ratę (równe). Nadal wpłacasz cały budżet.';
+  inferPanel();
+  let config;
+  try{config=readConfig();}
+  catch(error){$('validation').textContent=error.message;$('validation').hidden=false;$('results').classList.add('is-stale');$('downloadCsv').disabled=true;latest=null;return;}
+  $('validation').hidden=true;$('results').classList.remove('is-stale');
+  const common={principal:config.principal,months:config.months,rate:config.rate,rateChange:config.rateChange,effect:'reduce'};
+  const equal=simulate({...common,type:'equal'}),declining=simulate({...common,type:'declining'}),plan=simulate(config);
+  latest={config,equal,declining,plan};
+  document.querySelector('.summary-panel').classList.toggle('invalid-plan',!plan.valid);
+  const reference=config.type==='equal'?equal:declining;
+  $('budgetPill').textContent=`${money(config.budget)} / mies.`;
+  $('savingBasis').textContent=`względem rat ${config.type==='equal'?'równych':'malejących'} bez nadpłat`;
+  $('budgetWarning').hidden=plan.valid;
+  if(plan.valid){
+    $('termMetric').innerHTML=duration(plan.months,true);
+    $('termSaving').textContent=plan.months<config.months?`${duration(config.months-plan.months)} wcześniej`:'Bez skrócenia czasu spłaty';
+    $('savingMetric').textContent=whole(Math.max(0,reference.totalInterest-plan.totalInterest));
+    $('planInterest').textContent=money(plan.totalInterest);
+    $('planTotal').textContent=money(plan.totalPaid);
+  }else{
+    $('termMetric').textContent='Za niski budżet';
+    $('termSaving').textContent=plan.problem.month?`Brak pokrycia raty w miesiącu ${plan.problem.month}`:'Sprawdź dane wejściowe';
+    $('savingMetric').textContent='—';$('planInterest').textContent='—';$('planTotal').textContent='—';
+    const p=plan.problem;
+    $('budgetWarning').innerHTML=p.code==='BUDGET_TOO_LOW'?`<strong>W miesiącu ${p.month} brakuje ${money(p.shortfall)}.</strong>Wymagana rata wynosi ${money(p.requiredPayment)}, a Twój budżet to ${money(p.budget)}. ${p.month===1&&config.type==='declining'?'Zwiększ wpłatę lub sprawdź plan na ratach równych.':'Zwiększ budżet albo zmień założenie dotyczące oprocentowania.'} Pełny wynik nie jest wyliczany.`:`<strong>Nie można obliczyć pełnego planu.</strong>${p.message}`;
+  }
+  $('scenarioNote').textContent=(config.rateChange?`Scenariusz: ${pct(config.rate)} przez ${config.rateChange.afterMonths} mies., następnie ${pct(config.rateChange.rate)}.`:`Symulacja przy niezmiennym oprocentowaniu ${pct(config.rate)}.`)+' Wynik nie obejmuje opłat i ubezpieczeń.'+(plan.finalAdjustment>0?` Ostatnia wpłata wymaga wyrównania ${money(plan.finalAdjustment)} ponad budżet.`:'');
+  $('comparisonCards').innerHTML=compareCard('Równe','Bez nadpłat','equal',equal)+compareCard('Malejące','Bez nadpłat','declining',declining)+compareCard('Twój plan','Stała wpłata + nadpłaty','plan',plan,true);
+  const first=declining.firstRegularPayment;
+  for(const button of document.querySelectorAll('[data-preset]')){
+    const value=button.dataset.preset==='first'?first:Number(button.dataset.preset);
+    button.classList.toggle('active',Math.abs(config.budget-value)<.005);
+    if(button.dataset.preset==='first')button.title=`Ustaw ${money(first)}`;
+  }
+  renderChart(latest);renderSchedule();
+  try{localStorage.setItem('mortgage-plan-v1',JSON.stringify(fields()));}catch{}
+}
+function toast(message){$('toast').textContent=message;$('toast').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').hidden=true,4500);}
+function download(contents,type,filename){
+  const url=URL.createObjectURL(new Blob([contents],{type}));
+  const link=document.createElement('a');link.href=url;link.download=filename;document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),10000);
+}
+$('loanForm').addEventListener('submit',event=>event.preventDefault());
+$('loanForm').addEventListener('input',render);
+$('loanForm').addEventListener('change',render);
+$('reset').addEventListener('click',()=>{applyFields(defaults);allRows=false;$('scheduleView').value='plan';render();toast('Przywrócono przykład: 390 000 zł na 30 lat.');});
+for(const button of document.querySelectorAll('[data-preset]'))button.addEventListener('click',()=>{
+  let value=Number(button.dataset.preset);
+  if(button.dataset.preset==='first'){
+    const principal=parseNumber($('principal').value),rate=parseNumber($('rate').value),months=Math.round(parseNumber($('years').value)*12);
+    if(![principal,rate,months].every(Number.isFinite)||months<=0){toast('Najpierw wpisz poprawną kwotę, okres i stopę.');return;}
+    value=Math.round(principal/months*100)/100+Math.round(principal*rate/1200*100)/100;
+  }
+  $('budget').value=decimal(value);render();
+});
+$('useInferred').addEventListener('click',()=>{const rate=inferPanel();if(rate!==null){$('rate').value=Number(rate.toFixed(4)).toString().replace('.',',');render();toast('Ustawiono stopę oszacowaną z raty. Potwierdź ją w umowie.');}});
+$('scheduleView').addEventListener('change',()=>{allRows=false;renderSchedule();});
+$('showAll').addEventListener('click',()=>{allRows=!allRows;renderSchedule();});
+$('downloadCsv').addEventListener('click',()=>{
+  const s=currentSchedule();if(!s?.valid)return;
+  const config=latest.config;
+  const selection=$('scheduleView').value;
+  const header=['Miesiąc','Oprocentowanie nominalne (%)','Saldo początkowe (PLN)','Rata wymagana (PLN)','Kapitał w racie (PLN)','Odsetki (PLN)','Nadpłata (PLN)','Wpłata razem (PLN)','Kapitał razem (PLN)','Saldo po wpłacie (PLN)'];
+  const rows=s.rows.map(r=>[r.month,decimal(r.rate),decimal(r.opening),decimal(r.regularPayment),decimal(r.regularPrincipal),decimal(r.interest),decimal(r.extra),decimal(r.payment),decimal(r.principalPaid),decimal(r.balance)].join(';'));
+  const meta=[['Kalkulator nadpłat','Symulacja orientacyjna, bez opłat i ubezpieczeń'],['Kwota kredytu (PLN)',decimal(config.principal)],['Okres pierwotny (mies.)',config.months],['Stopa początkowa (%)',decimal(config.rate)],['Zmiana stopy',config.rateChange?`od miesiąca ${config.rateChange.afterMonths+1}: ${decimal(config.rateChange.rate)}%`:'brak'],['Wariant',selection==='plan'?`nadpłaty / ${config.type==='equal'?'równe':'malejące'} / ${config.effect==='reduce'?'obniżanie raty':'skracanie okresu'}`:selection==='equal'?'równe bez nadpłat':'malejące bez nadpłat'],['Budżet miesięczny (PLN)',selection==='plan'?decimal(config.budget):'brak nadpłat'],['Wyrównanie ostatniej wpłaty ponad budżet (PLN)',decimal(s.finalAdjustment)],['Odsetki łącznie (PLN)',decimal(s.totalInterest)],['Kapitał + odsetki (PLN)',decimal(s.totalPaid)],['Czas spłaty (mies.)',s.months],[]].map(r=>r.join(';'));
+  download('\ufeff'+[...meta,header.join(';'),...rows].join('\r\n'),'text/csv;charset=utf-8',`harmonogram-${selection}.csv`);toast('Pobrano harmonogram CSV do otwarcia w Excelu.');
+});
+$('downloadApp').addEventListener('click',()=>{
+  const clone=document.documentElement.cloneNode(true);
+  for(const source of document.querySelectorAll('input')){
+    const target=source.id?clone.querySelector(`#${source.id}`):clone.querySelector(`input[name="${source.name}"][value="${source.value}"]`);
+    if(!target)continue;
+    if(['checkbox','radio'].includes(source.type)){if(source.checked)target.setAttribute('checked','');else target.removeAttribute('checked');}
+    else target.setAttribute('value',source.value);
+  }
+  for(const source of document.querySelectorAll('select')){
+    const target=clone.querySelector(`#${source.id}`);
+    for(const option of target.options){if(option.value===source.value)option.setAttribute('selected','');else option.removeAttribute('selected');}
+  }
+  clone.querySelector('#toast').hidden=true;
+  download('<!doctype html>\n'+clone.outerHTML,'text/html;charset=utf-8','kalkulator-nadplat.html');
+  toast('Pobrano kalkulator HTML. Możesz wysłać go koledze i otworzyć bez internetu.');
+});
+try{
+  if(location.protocol!=='file:'){
+    const stored=JSON.parse(localStorage.getItem('mortgage-plan-v1'));
+    if(stored&&typeof stored==='object')applyFields(stored);
+  }
+}catch{}
+render();
+</script>
+</body>
+</html>
